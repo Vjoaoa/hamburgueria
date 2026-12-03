@@ -12,7 +12,7 @@ const DEFAULT_IMAGE =
 const CATEGORIES = ["Todos", "Hambúrgueres", "Porções", "Bebidas", "Combos"];
 
 export default function App() {
-  const [products, setProducts] = useState(() => {
+  const [products, setProducts] = useState<any[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
@@ -22,7 +22,7 @@ export default function App() {
         }
       }
     } catch {}
-    return INITIAL_PRODUCTS.map((p) => ({ ...p, soldOut: false }));
+    return INITIAL_PRODUCTS.map((p: any) => ({ ...p, soldOut: false }));
   });
 
   useEffect(() => {
@@ -151,20 +151,20 @@ export default function App() {
 
   const toggleSoldOut = (productId: string | number) => {
     setProducts((prev) =>
-      prev.map((p) => (p.id === productId ? { ...p, soldOut: !p.soldOut } : p))
+      prev.map((p: any) => (p.id === productId ? { ...p, soldOut: !p.soldOut } : p))
     );
   };
 
   const handleRemoveProduct = (productId: string | number) => {
-    setProducts((prev) => prev.filter((p) => p.id !== productId));
-    setCart((prev) => prev.filter((item) => item.product.id !== productId));
+    setProducts((prev) => prev.filter((p: any) => p.id !== productId));
+    setCart((prev) => prev.filter((item: any) => item.product.id !== productId));
     if (featuredId === productId) {
       setFeaturedId(null);
     }
   };
 
   const handleResetProducts = () => {
-    setProducts(INITIAL_PRODUCTS.map((p) => ({ ...p, soldOut: false })));
+    setProducts(INITIAL_PRODUCTS.map((p: any) => ({ ...p, soldOut: false })));
     setFeaturedId(null);
   };
 
@@ -258,7 +258,7 @@ export default function App() {
   };
 
   const removeFromCart = (cartId: number) => {
-    setCart(cart.filter((item) => item.cartId !== cartId));
+    setCart(cart.filter((item: any) => item.cartId !== cartId));
   };
 
   const handleSearchCep = async (rawCep: string) => {
@@ -287,7 +287,7 @@ export default function App() {
     }
   };
 
-  const totalCart = cart.reduce((acc, item) => acc + item.totalPrice, 0);
+  const totalCart = cart.reduce((acc: number, item: any) => acc + item.totalPrice, 0);
 
   const buildFormattedAddress = () => {
     const mainPart = [street, number ? `nº ${number}` : ''].filter(Boolean).join(', ');
@@ -310,7 +310,7 @@ export default function App() {
     message += `*Pagamento:* ${paymentMethod}\n\n`;
     message += `*ITENS DO PEDIDO:*\n`;
 
-    cart.forEach((item, index) => {
+    cart.forEach((item: any, index: number) => {
       message += `\n${index + 1}. *${item.product.name}* - R$ ${item.totalPrice.toFixed(2)}`;
       if (item.options.length > 0) {
         const formattedOpts = item.options.map((o: any) => `${o.quantity}x ${o.name}`).join(', ');
@@ -331,7 +331,7 @@ export default function App() {
   // Filtro por Categoria
   const filteredProducts = selectedCategory === "Todos"
     ? products
-    : products.filter((p) => (p.category || "Hambúrgueres") === selectedCategory);
+    : products.filter((p: any) => (p.category || "Hambúrgueres") === selectedCategory);
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans pb-36 selection:bg-amber-500 selection:text-slate-950">
@@ -374,7 +374,7 @@ export default function App() {
         
         {/* Vitrine Interativa de Destaque */}
         {products.length > 0 && (() => {
-          const featured = products.find((p) => p.id === featuredId) || products[0];
+          const featured = products.find((p: any) => p.id === featuredId) || products[0];
 
           return (
             <section className="bg-gradient-to-b from-slate-800/90 to-slate-900/90 border border-slate-700/70 rounded-3xl p-5 overflow-hidden shadow-2xl glow-amber relative">
@@ -401,7 +401,7 @@ export default function App() {
                   {/* Miniaturas clicáveis */}
                   <div className="pt-1">
                     <div className="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-none">
-                      {products.slice(0, 5).map((item) => {
+                      {products.slice(0, 5).map((item: any) => {
                         const isActive = item.id === featured.id;
                         return (
                           <button
@@ -471,7 +471,7 @@ export default function App() {
           </h2>
 
           <div className="grid gap-3.5">
-          {filteredProducts.map((product, idx) => {
+          {filteredProducts.map((product: any, idx: number) => {
             const isSoldOut = Boolean(product.soldOut);
             const isPopular = idx === 0; // Badge fixa apenas no 1º item da lista
 
@@ -835,7 +835,7 @@ export default function App() {
                   </button>
                 </div>
 
-                {products.map((prod) => (
+                {products.map((prod: any) => (
                   <div
                     key={prod.id}
                     className="bg-slate-950 p-3 rounded-xl border border-slate-800 flex items-center justify-between gap-2"
@@ -1007,7 +1007,7 @@ export default function App() {
             </div>
 
             <div className="space-y-2.5 mb-5 max-h-48 overflow-y-auto pr-1">
-              {cart.map((item) => (
+              {cart.map((item: any) => (
                 <div
                   key={item.cartId}
                   className="bg-slate-950 p-3 rounded-xl border border-slate-800 flex justify-between items-start"
